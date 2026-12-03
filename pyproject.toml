@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-llms-oathbreaker"
+dynamic = ["version"]
+description = "LlamaIndex LLM for Oathbreaker AI: abliterated GLM, DeepSeek and Kimi models through a prepaid, OpenAI-compatible API."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<4.0"
+authors = [{ name = "Oathbreaker (Formacha LLC)", email = "support@oathbreaker.ai" }]
+maintainers = [{ name = "Oathbreaker (Formacha LLC)", email = "support@oathbreaker.ai" }]
+keywords = [
+    "llama-index",
+    "llamaindex",
+    "oathbreaker",
+    "llm",
+    "abliterated",
+    "openai-compatible",
+    "glm",
+    "deepseek",
+    "kimi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "llama-index-core>=0.14.26,<0.15",
+    "llama-index-llms-openai-like>=0.9.0,<0.10",
+]
+
+[project.urls]
+Homepage = "https://oathbreaker.ai"
+Documentation = "https://oathbreaker.ai/docs"
+Repository = "https://github.com/Oathbreaker-AI/llama-index-llms-oathbreaker"
+Issues = "https://github.com/Oathbreaker-AI/llama-index-llms-oathbreaker/issues"
+Changelog = "https://github.com/Oathbreaker-AI/llama-index-llms-oathbreaker/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=1.0",
+    "pytest-socket>=0.7",
+]
+lint = ["ruff>=0.9"]
+typing = ["mypy>=1.13"]
+
+[tool.hatch.version]
+path = "llama_index/llms/oathbreaker/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llama_index"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/llama_index",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not live'"
+filterwarnings = [
+    # LlamaIndex's workflow package looks through agents in a way Pydantic and
+    # the workflow package itself warn about. Neither is this package's doing.
+    "ignore::DeprecationWarning:inspect",
+    "ignore:is_running called from within a step:DeprecationWarning",
+]
+markers = [
+    "live: sends requests to https://oathbreaker.ai. Tests that need a key spend credit.",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "C4", "RUF", "PT", "D"]
+ignore = [
+    "D105", # magic methods need no docstring
+    "D107", # __init__ is described on the class
+    "D203", # LlamaIndex starts a class docstring on the line after the quotes
+    "D212",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+disallow_untyped_defs = true
+namespace_packages = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+# These packages ship no type information.
+module = ["llama_index.llms.openai_like", "llama_index.llms.openai_like.*"]
+ignore_missing_imports = true
