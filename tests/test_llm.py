@@ -83,7 +83,9 @@ def test_defaults() -> None:
     assert llm.metadata.is_function_calling_model is True
     assert llm.class_name() == "Oathbreaker"
     assert Oathbreaker(model=MODEL, api_key="k").metadata.context_window == 131_072
-    assert Oathbreaker(model="a-model-added-later", api_key="k").metadata.context_window == 65_536
+    assert Oathbreaker(model="a-model-added-later", api_key="k").metadata.context_window == 32_768
+    qwen4 = Oathbreaker(model="oathbreaker-qwen4-35b-a3b", api_key="k")
+    assert qwen4.metadata.context_window == 32_768
     assert (
         Oathbreaker(model=MODEL, api_key="k", context_window=1000).metadata.context_window == 1000
     )
