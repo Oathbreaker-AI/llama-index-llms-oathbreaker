@@ -16,12 +16,12 @@ MODELS: dict[str, tuple[int, int]] = {
     "oathbreaker-deepseek-v4.1-flash": (65_536, 32_768),
     "oathbreaker-deepseek-v4.1-flash-fast": (65_536, 32_768),
     "oathbreaker-kimi-k3.1-pro": (524_288, 24_576),
-    "oathbreaker-qwen4-35b-a3b": (65_536, 24_576),
+    "oathbreaker-qwen4-35b-a3b": (32_768, 24_576),
 }
 
 # For a model added after this release. It is the smallest window the API
 # serves today, so a request planned with it fits any current model.
-DEFAULT_CONTEXT_WINDOW = 65_536
+DEFAULT_CONTEXT_WINDOW = 32_768
 
 
 def context_window(model: str) -> int:

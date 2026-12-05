@@ -2,7 +2,8 @@
 
 ## 0.1.1 (2026-12-05)
 
-- Adds `oathbreaker-qwen4-35b-a3b` (Qwen4-35B-A3B Abliterated) to the model table: 65,536-token context and 24,576 max output, as `GET /v1/models` reports.
+- Adds `oathbreaker-qwen4-35b-a3b` (Qwen4-35B-A3B Abliterated) to the model table: 32,768-token context and 24,576 max output, as `GET /v1/models` reports.
+- A model added after this release plans with 32,768 tokens (was 65,536), still the smallest window the API serves.
 
 ## 0.1.0 (2026-12-03)
 
