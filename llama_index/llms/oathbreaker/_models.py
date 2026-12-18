@@ -11,18 +11,18 @@ API_BASE = "https://oathbreaker.ai/v1"
 
 # model id -> (context length in tokens, maximum output tokens)
 MODELS: dict[str, tuple[int, int]] = {
-    "oathbreaker-glm-5.3": (131_072, 32_768),
-    "oathbreaker-glm-5.3-flash": (131_072, 32_768),
-    "oathbreaker-deepseek-v4.1-flash": (262_144, 32_768),
-    "oathbreaker-deepseek-v4.1-flash-fast": (65_536, 32_768),
-    "oathbreaker-deepseek-v4.1-flash-1214": (262_144, 32_768),
+    "oathbreaker-glm-5.3": (1_048_576, 32_768),
+    "oathbreaker-glm-5.3-flash": (1_048_576, 32_768),
+    "oathbreaker-deepseek-v4.1-flash": (524_288, 32_768),
+    "oathbreaker-deepseek-v4.1-flash-fast": (524_288, 32_768),
+    "oathbreaker-deepseek-v4.1-flash-1214": (524_288, 32_768),
     "oathbreaker-kimi-k3.1-pro": (524_288, 24_576),
-    "oathbreaker-qwen4-35b-a3b": (65_536, 24_576),
+    "oathbreaker-qwen4-35b-a3b": (524_288, 24_576),
 }
 
 # For a model added after this release. It is the smallest window the API
 # serves today, so a request planned with it fits any current model.
-DEFAULT_CONTEXT_WINDOW = 65_536
+DEFAULT_CONTEXT_WINDOW = 524_288
 
 
 def context_window(model: str) -> int:
