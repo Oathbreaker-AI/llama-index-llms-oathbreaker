@@ -82,12 +82,12 @@ def test_defaults() -> None:
     assert llm.metadata.is_chat_model is True
     assert llm.metadata.is_function_calling_model is True
     assert llm.class_name() == "Oathbreaker"
-    assert Oathbreaker(model=MODEL, api_key="k").metadata.context_window == 131_072
-    assert Oathbreaker(model="a-model-added-later", api_key="k").metadata.context_window == 65_536
+    assert Oathbreaker(model=MODEL, api_key="k").metadata.context_window == 1_048_576
+    assert Oathbreaker(model="a-model-added-later", api_key="k").metadata.context_window == 524_288
     qwen4 = Oathbreaker(model="oathbreaker-qwen4-35b-a3b", api_key="k")
-    assert qwen4.metadata.context_window == 65_536
+    assert qwen4.metadata.context_window == 524_288
     for deepseek in ("oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"):
-        assert Oathbreaker(model=deepseek, api_key="k").metadata.context_window == 262_144
+        assert Oathbreaker(model=deepseek, api_key="k").metadata.context_window == 524_288
     assert (
         Oathbreaker(model=MODEL, api_key="k", context_window=1000).metadata.context_window == 1000
     )
