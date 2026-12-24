@@ -38,6 +38,7 @@ print(llm.complete("Reply with exactly: Oathbreaker connected."))
 | Model | Context window | Max output |
 |---|---|---|
 | `oathbreaker-glm-5.3` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-glm-5.4` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash` | 524,288 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
@@ -168,7 +169,7 @@ Errors are the OpenAI SDK's: `openai.AuthenticationError` for a wrong key, `open
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. Set `Settings.embed_model` to an embedding model from another provider, or to a local one.
-- **Images, audio and documents.** The models read and write text.
+- **Images, audio and documents.** This class sends and receives text. `oathbreaker-glm-5.4` also reads images when you call the API directly.
 
 ## Tests
 

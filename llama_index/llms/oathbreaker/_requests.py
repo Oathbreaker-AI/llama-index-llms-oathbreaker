@@ -90,7 +90,7 @@ def _get(item: Any, key: str) -> Any:
 
 
 def _text(content: Any, *, role: str) -> str | None:
-    """Join a message's text parts into one string. The models read text only."""
+    """Join a message's text parts into one string. This class sends text only."""
     if content is None or isinstance(content, str):
         return content
     if not isinstance(content, Sequence):
@@ -103,7 +103,7 @@ def _text(content: Any, *, role: str) -> str | None:
             parts.append(str(_get(part, "text") or ""))
         else:
             msg = (
-                f"Oathbreaker models read text only, and this {role} message has a "
+                f"This class sends text only, and this {role} message has a "
                 f"{_get(part, 'type')!r} part. Take images, audio and files out of the message."
             )
             raise UnsupportedByOathbreaker(msg)
