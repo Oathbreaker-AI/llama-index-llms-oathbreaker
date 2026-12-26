@@ -40,9 +40,9 @@ print(llm.complete("Reply with exactly: Oathbreaker connected."))
 | `oathbreaker-glm-5.3` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.4` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 1,048,576 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-1214` | 524,288 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-1214` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
 
@@ -169,7 +169,7 @@ Errors are the OpenAI SDK's: `openai.AuthenticationError` for a wrong key, `open
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. Set `Settings.embed_model` to an embedding model from another provider, or to a local one.
-- **Images, audio and documents.** This class sends and receives text. `oathbreaker-glm-5.4` also reads images when you call the API directly.
+- **Images, audio and documents.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` also reads images when you call the API directly.
 
 ## Tests
 
