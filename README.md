@@ -45,8 +45,9 @@ print(llm.complete("Reply with exactly: Oathbreaker connected."))
 | `oathbreaker-deepseek-v4.1-flash-1214` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
+| `oathbreaker-hy4.1-flash` | 356,882 tokens | 32,768 |
 
-These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class uses the model's window as `context_window`. For a model added after this release it plans with 524,288 tokens, the smallest window served today; pass `context_window` to change that.
+These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class uses the model's window as `context_window`. For a model added after this release it plans with 356,882 tokens, the smallest window served today; pass `context_window` to change that.
 
 ## Chat and streaming
 
