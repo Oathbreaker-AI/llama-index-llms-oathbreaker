@@ -20,11 +20,12 @@ MODELS: dict[str, tuple[int, int]] = {
     "oathbreaker-kimi-k3.1-pro": (524_288, 24_576),
     "oathbreaker-qwen4-35b-a3b": (524_288, 24_576),
     "oathbreaker-hy4.1-flash": (356_882, 32_768),
+    "oathbreaker-muse-glimmer-1.5": (131_072, 20_480),
 }
 
 # For a model added after this release. It is the smallest window the API
 # serves today, so a request planned with it fits any current model.
-DEFAULT_CONTEXT_WINDOW = 356_882
+DEFAULT_CONTEXT_WINDOW = 131_072
 
 
 def context_window(model: str) -> int:
