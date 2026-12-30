@@ -46,8 +46,9 @@ print(llm.complete("Reply with exactly: Oathbreaker connected."))
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
 | `oathbreaker-hy4.1-flash` | 356,882 tokens | 32,768 |
+| `oathbreaker-muse-glimmer-1.5` | 131,072 tokens | 20,480 |
 
-These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class uses the model's window as `context_window`. For a model added after this release it plans with 356,882 tokens, the smallest window served today; pass `context_window` to change that.
+These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class uses the model's window as `context_window`. For a model added after this release it plans with 131,072 tokens, the smallest window served today; pass `context_window` to change that.
 
 ## Chat and streaming
 
@@ -170,7 +171,7 @@ Errors are the OpenAI SDK's: `openai.AuthenticationError` for a wrong key, `open
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. Set `Settings.embed_model` to an embedding model from another provider, or to a local one.
-- **Images, audio and documents.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` also reads images when you call the API directly.
+- **Images, audio and documents.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` and `oathbreaker-hy4.1-flash` also reads images when you call the API directly.
 
 ## Tests
 
